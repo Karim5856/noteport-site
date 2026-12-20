@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NotePort: send Gemini Notebook Studio Notes to Obsidian</title>
-  <meta name="description" content="NotePort is a Chrome extension that exports your Gemini Notebook (formerly NotebookLM) Studio Notes into your Obsidian vault as Markdown, with the source kept in the frontmatter.">
+  <title>NotePort: send a Google Doc to Obsidian as clean Markdown</title>
+  <meta name="description" content="NotePort is a Chrome extension that sends the Google Doc you have open to your Obsidian vault as a clean Markdown note, with equations kept as LaTeX.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e5a5f'/%3E%3Cpath d='M9 22V10h4.2c3.2 0 5 1.5 5 3.9s-1.8 3.9-5 3.9H12' fill='none' stroke='%23fff' stroke-width='2.6'/%3E%3Ccircle cx='23' cy='22' r='2.4' fill='%23f0a202'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -21,10 +21,9 @@
     <main>
       <div class="hero">
         <div>
-          <h1>Send Gemini Notebook Studio Notes to Obsidian</h1>
-          <p class="lede">NotePort is a Chrome extension that saves your Studio Notes straight into your Obsidian vault as Markdown, one note or a whole batch at a time.</p>
-          <!-- Replace this span with: <a class="btn" href="YOUR-CHROME-WEB-STORE-URL">Add to Chrome</a> once the listing is live -->
-          <span class="btn" aria-disabled="true">Chrome Web Store listing coming soon</span>
+          <h1>Send a Google Doc to Obsidian as clean Markdown, equations intact</h1>
+          <p class="lede">NotePort is a Chrome extension that saves the Google Doc you have open straight into your Obsidian vault as a Markdown note. Equations are kept as LaTeX, so maths shows up properly in Obsidian.</p>
+          <a class="btn" href="https://chromewebstore.google.com/detail/noteport/ojokmopiincjcgjbdjkkkgoccepgcina">Add to Chrome</a>
           <p class="fineprint">Free. Works with the Obsidian Local REST API plugin.</p>
         </div>
 
@@ -32,24 +31,26 @@
           <div class="file">
             <dl class="file-route">
               <dt>From</dt>
-              <dd>Gemini Notebook Studio Note</dd>
+              <dd>Google Doc</dd>
               <dt>To</dt>
-              <dd>Your vault / NotePort / Gyroscopes.md</dd>
+              <dd>Your vault / DocsLink / Gyroscope formulas.md</dd>
             </dl>
 <pre><span class="d">---</span>
-<span class="k">source:</span> notebooklm
-<span class="k">module:</span> studiolink
-<span class="k">notebook:</span> Aircraft Instruments
-<span class="k">source_url:</span> https://notebook.google.com/notebook/…
-<span class="k">exported_at:</span> 2026-11-02T21:28:00.619Z
+<span class="k">source:</span> google-docs
+<span class="k">module:</span> docslink
+<span class="k">source_url:</span> https://docs.google.com/document/d/…
+<span class="k">title:</span> Gyroscope formulas
+<span class="k">exported_at:</span> 2026-12-20T02:12:40.249Z
 <span class="d">---</span>
 
-A gyroscope is a mass rotating in a system of
-gimbals. Its rotation shows two properties:
-rigidity in space and precession.
+Gyroscope precession:
+
+$$
+H = I\omega
+$$
 </pre>
           </div>
-          <figcaption class="caption">Example of an exported note. Every export records where it came from.</figcaption>
+          <figcaption class="caption">Example of a saved note. Every note records where it came from.</figcaption>
         </figure>
       </div>
 
@@ -57,38 +58,48 @@ rigidity in space and precession.
         <h2 id="what">What NotePort does</h2>
         <div class="features">
           <div>
-            <h3>Exports Studio Notes</h3>
-            <p>Most tools for Gemini Notebook (formerly NotebookLM) export chat conversations. NotePort exports the notes you have saved in Studio.</p>
+            <h3>Sends the Doc you have open</h3>
+            <p>Open a Google Doc, open the NotePort side panel, choose a folder in your vault and press Send.</p>
           </div>
           <div>
-            <h3>Exports in batches</h3>
-            <p>Pick several notes and send them all to your vault in one go.</p>
+            <h3>Keeps your maths</h3>
+            <p>Equations are kept as LaTeX. NotePort checks the formulas before saving. If one looks broken it writes nothing and tells you why. Smaller issues are saved with a warning.</p>
           </div>
           <div>
-            <h3>Handles duplicates your way</h3>
-            <p>When a note with the same name already exists in your vault, choose to skip it, replace it, append to it, or keep both as separate copies.</p>
+            <h3>Never overwrites by surprise</h3>
+            <p>If a note with the same name already exists, the default is to skip it and leave your note untouched. You can choose to save a copy instead.</p>
           </div>
           <div>
             <h3>Keeps the source</h3>
-            <p>Each note carries its source, notebook name, link and export time in the frontmatter, so you can always trace it back.</p>
+            <p>Each note carries its source, the Doc&rsquo;s link and the time it was saved in the frontmatter, so you can always trace it back.</p>
           </div>
         </div>
+        <p>Notes you export from Notebook (Google&rsquo;s Gemini Notebook) to Google Docs work like any other Doc.</p>
       </section>
 
       <section id="setup" aria-labelledby="setup-title">
         <h2 id="setup-title">Set up</h2>
         <ol class="steps">
           <li>Install NotePort from the Chrome Web Store.</li>
-          <li>In Obsidian, install and enable the <strong>Local REST API</strong> plugin, then copy its API key.</li>
-          <li>Open NotePort’s settings, paste the key, and test the connection.</li>
-          <li>Open a notebook in Gemini Notebook, select your Studio Notes, and export.</li>
+          <li>In Obsidian, install and enable the <strong>Local REST API</strong> plugin, copy its API key, and switch on <strong>Enable non-encrypted (HTTP) server</strong> in the plugin&rsquo;s settings.</li>
+          <li>Open NotePort&rsquo;s settings, paste the key, leave the address as http://127.0.0.1 and port 27123, and press Test Connection.</li>
+          <li>Open a Google Doc, open the NotePort side panel, and press &ldquo;Send this Doc to Obsidian&rdquo;.</li>
         </ol>
+        <p>Obsidian must be open when you send.</p>
+      </section>
+
+      <section aria-labelledby="limits-title">
+        <h2 id="limits-title">Good to know</h2>
+        <div class="note-box">
+          <p>NotePort acts only when you press the button. It does not watch your browsing or read other pages.</p>
+          <p>It saves what Google&rsquo;s own export contains and never guesses or rewrites your text. A matrix typed into Google Docs&rsquo; equation box is saved by Google as plain text, so it cannot become a matrix in Obsidian. Google&rsquo;s export from Notebook to Docs can also drop the spaces inside a formula&rsquo;s text; if that happens, the Doc already holds it that way.</p>
+        </div>
       </section>
 
       <section aria-labelledby="privacy-title">
         <h2 id="privacy-title">Your notes stay on your computer</h2>
         <div class="note-box">
-          <p>NotePort sends your notes from your browser to Obsidian running on your own machine. There is no NotePort server, no account, no analytics and no ads.</p>
+          <p>NotePort sends your Doc from your browser to Obsidian running on your own machine. There is no NotePort server, no account, no analytics and no ads.</p>
           <p><a href="privacy.html">Read the privacy policy</a></p>
         </div>
       </section>
@@ -96,7 +107,7 @@ rigidity in space and precession.
 
     <footer class="site-footer">
       <p>Questions or bug reports: <a href="mailto:noteportdev@gmail.com">noteportdev@gmail.com</a></p>
-      <p>NotePort is an independent project. It is not affiliated with, endorsed by, or sponsored by Google or Obsidian. Gemini Notebook, NotebookLM and Gemini are trademarks of Google LLC. Obsidian is a trademark of Dynalist Inc.</p>
+      <p>NotePort is an independent project. It is not affiliated with, endorsed by, or sponsored by Google or Obsidian. Google Docs, Gemini Notebook, NotebookLM and Gemini are trademarks of Google LLC. Obsidian is a trademark of Dynalist Inc.</p>
       <p><a href="privacy.html">Privacy policy</a></p>
     </footer>
   </div>
